@@ -1,0 +1,26 @@
+# kommit-backend
+
+API REST de Kommit, en Node.js, Express, TypeScript et Prisma (PostgreSQL).
+
+## Arborescence
+
+Cette arborescence doit rester fidèle au repo : à chaque ajout, suppression ou déplacement de fichier ou de dossier, la mettre à jour dans le même commit.
+
+```
+kommit-backend/
+├── .claude/              # config Claude Code du projet (CLAUDE.md, rules, skills)
+├── prisma/
+│   └── schema.prisma     # schéma de la base de données
+├── src/
+│   ├── index.ts          # démarrage du serveur
+│   ├── app.ts            # assemblage de l'app Express
+│   ├── config/           # configuration (env, CORS, infos du package)
+│   ├── routes/           # déclaration des routes
+│   ├── controllers/      # handlers : lire la requête, appeler un service, répondre
+│   ├── services/         # logique métier
+│   └── repositories/     # accès aux données (Prisma)
+├── .env.example          # variables d'environnement à recopier dans .env
+├── package.json
+├── prisma.config.ts      # config de la CLI Prisma
+└── tsconfig.json
+```
