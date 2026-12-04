@@ -16,6 +16,7 @@ type ApiInfo = {
 const endpoints: Endpoint[] = [
   { method: 'GET', path: '/', description: "Informations sur l'API et liste des endpoints" },
   { method: 'GET', path: '/health', description: 'État du process (status, uptime, timestamp)' },
+  { method: 'GET', path: '/db-health', description: 'État de la base de données (status, latence), 503 si injoignable' },
 ]
 
 export function getApiInfo(): ApiInfo {
