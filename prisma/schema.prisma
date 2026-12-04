@@ -1,0 +1,12 @@
+// Aucun modèle pour l'instant : la modélisation arrive avec la feature d'authentification.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/repositories/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
