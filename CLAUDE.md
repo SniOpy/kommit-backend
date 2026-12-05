@@ -18,7 +18,8 @@ kommit-backend/
 │   ├── routes/           # déclaration des routes
 │   ├── controllers/      # handlers : lire la requête, appeler un service, répondre
 │   ├── services/         # logique métier
-│   └── repositories/     # accès aux données (Prisma)
+│   ├── repositories/     # accès aux données (Prisma)
+│   └── types/            # types partagés (contrat d'API avec le front)
 ├── .env.example          # variables d'environnement à recopier dans .env
 ├── package.json
 ├── prisma.config.ts      # config de la CLI Prisma
