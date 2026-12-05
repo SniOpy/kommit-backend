@@ -10,6 +10,7 @@ Cette arborescence doit rester fidèle au repo : à chaque ajout, suppression ou
 kommit-backend/
 ├── .claude/              # config Claude Code du projet (CLAUDE.md, rules, skills, agents)
 ├── docs/                 # documentation du workflow (tickets, stratégie de test)
+├── testing/              # inventaires et scénarios de test des tickets
 ├── prisma/
 │   └── schema.prisma     # schéma de la base de données
 ├── src/
