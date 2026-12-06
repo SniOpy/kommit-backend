@@ -24,6 +24,7 @@ kommit-backend/
 │   ├── repositories/     # accès aux données (Prisma)
 │   └── types/            # types partagés (contrat d'API avec le front)
 ├── .env.example          # variables d'environnement à recopier dans .env
+├── eslint.config.js      # config ESLint (imports via @/)
 ├── package.json
 ├── prisma.config.ts      # config de la CLI Prisma
 ├── tsconfig.json
