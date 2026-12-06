@@ -2,6 +2,8 @@
 
 > **Écrits avant l'implémentation (test-first), à exécuter après.** Ces scénarios se jouent à la main, une fois la tranche concernée implémentée, au fil de l'eau et pas tous à la fin. Cocher la case du scénario quand il passe.
 
+**Version automatique** : `bash testing/smokes-KOM-06.sh` joue les 9 scénarios contre la base de dev, avec ses propres serveurs (ports 3100 et 3101), et sort en erreur si l'un échoue.
+
 Source : `testing/inventaire-KOM-06.md` (périmètre : 🔴 + complément smoke des 🟠), ticket Notion KOM-06, contrat d'API `src/types/apiContract.ts`. Sections et ordre identiques à l'inventaire.
 
 ## Mise en place commune
@@ -63,7 +65,7 @@ curl -i -b $JAR "$AUTH/get-session" -H "Origin: $FRONT"
 - Étape 2 : `200`, corps contenant `user.id`, `user.name` = `"Marc"`, `user.email` = `$EMAIL`. Better Auth peut renvoyer des champs en plus (`session`, `emailVerified`…) : le contrat ne fige que ce que le front lit.
 - Échec typique : étape 2 renvoie `null` alors que l'étape 1 a posé un cookie, ou `Access-Control-Allow-Credentials` absent (le navigateur jetterait le cookie).
 
-- [ ] RM8 passé
+- [x] RM8 passé
 
 ---
 
@@ -96,7 +98,7 @@ curl -i -b $JAR "$AUTH/get-session" -H "Origin: $FRONT"
 - Étape 1 : `200`, `Set-Cookie` de session posé, `Access-Control-Allow-Origin: http://localhost:5173` et `Access-Control-Allow-Credentials: true`.
 - Étape 2 : `200`, `user.id`, `user.name` = `"Marc"`, `user.email` = `$EMAIL`.
 
-- [ ] RM12 passé
+- [x] RM12 passé
 
 ---
 
@@ -129,7 +131,7 @@ curl -i -b /tmp/kom06-old-cookies.txt "$AUTH/get-session" -H "Origin: $FRONT"
 - Étape 1 : `200`, `Set-Cookie` qui expire le cookie de session (`Max-Age=0` ou date passée).
 - Étape 2 : `200` avec le corps `null`.
 
-- [ ] RM5 passé
+- [x] RM5 passé
 
 ---
 
@@ -170,7 +172,7 @@ psql "$DATABASE_URL" -c "SELECT count(*) FROM \"user\" WHERE email = 'pas-un-ema
 - Étape 1 : `400`, corps `{ "code": "VALIDATION_ERROR", "message": "<texte en français>" }`. Pas de `Set-Cookie`. Un corps au format Better Auth (`{ "code": "INVALID_EMAIL", "message": "Invalid email" }` en anglais) signifie que le schéma Zod n'est pas monté devant le handler ou que l'erreur n'est pas ré-emballée.
 - Étape 2 : `0`.
 
-- [ ] RM10 passé
+- [x] RM10 passé
 
 ---
 
@@ -210,7 +212,7 @@ psql "$DATABASE_URL" -c "SELECT count(*) FROM \"user\" WHERE email = '$EMAIL';"
 - Étape 1 : un statut 4xx (pas 5xx), corps `{ "code": "EMAIL_ALREADY_EXISTS", "message": "Un compte avec cet email existe déjà" }`. Pas de `Set-Cookie`. Le contrat ne fixe pas le statut HTTP exact : noter celui obtenu. Un corps Better Auth brut (`USER_ALREADY_EXISTS…`, en anglais) ou un 500 fait échouer le scénario.
 - Étape 2 : `1`.
 
-- [ ] RM9 passé
+- [x] RM9 passé
 
 ---
 
@@ -253,7 +255,7 @@ curl -i -X POST "$AUTH/sign-up/email" \
 - Étape 2 : `user.email` vaut exactement `$NORM_EMAIL` (minuscules, sans espaces).
 - Étape 3 : 4xx, `{ "code": "EMAIL_ALREADY_EXISTS", … }`, pas de 2e compte.
 
-- [ ] RM21 passé
+- [x] RM21 passé
 
 ---
 
@@ -295,7 +297,7 @@ curl -i -X POST "$AUTH/sign-in/email" \
 
 - Étapes 1 et 2 : même statut 4xx (pas 5xx), même corps `{ "code": "INVALID_CREDENTIALS", "message": "<même texte en français>" }`, pas de `Set-Cookie`. Le contrat ne fixe pas le statut HTTP exact : noter celui obtenu. Un corps Better Auth brut (`INVALID_EMAIL_OR_PASSWORD`, en anglais) fait échouer le scénario.
 
-- [ ] RM13 passé
+- [x] RM13 passé
 
 ---
 
@@ -327,7 +329,7 @@ curl -i -X POST "$AUTH/sign-in/email" \
 
 - Étape 1 : statut 5xx (500 attendu), corps `{ "code": "INTERNAL_ERROR", "message": "<texte en français>" }` et rien d'autre. Un `INVALID_CREDENTIALS` ici serait un bug grave (une panne déguisée en erreur métier). Si le serveur refuse de démarrer avec cette URL, c'est que la connexion se fait au boot : le signaler, le scénario devra alors couper la base autrement.
 
-- [ ] RM18, RM19 passé
+- [x] RM18, RM19 passé
 
 ---
 
@@ -337,10 +339,10 @@ curl -i -X POST "$AUTH/sign-in/email" \
 > - Une route protégée appelée sans cookie répond `401` avec un corps au format `ApiError`, et la même route appelée avec le cookie d'un signin laisse passer.
 > - Pourquoi à la main : la décision du middleware (session `null` → 401, session présente → suite) est testée en unitaire avec une lecture de session mockée. La lecture réelle du cookie par Better Auth sur une route à nous n'est couverte par aucun smoke.
 
-**Préconditions** : smoke RM12 rejoué juste avant (`$JAR` contient un cookie de session valide). **Aucune route protégée n'existe encore dans le repo** : renseigner l'URL de la route protégée livrée avec le ticket :
+**Préconditions** : smoke RM12 rejoué juste avant (`$JAR` contient un cookie de session valide). La route protégée livrée avec le ticket est `GET /me` :
 
 ```bash
-PROTECTED_URL=$API/<route-protégée-à-renseigner>
+PROTECTED_URL=$API/me
 ```
 
 **Étapes**
@@ -362,4 +364,4 @@ curl -i -b $JAR "$PROTECTED_URL" -H "Origin: $FRONT"
 - Étape 1 : `401`, corps au format `ApiError` (`{ "code": …, "message": "<texte en français>" }`). Un `404` signifie que la route n'existe pas ou que `PROTECTED_URL` est faux, pas que la protection marche. Le contrat ne définit aucun code d'erreur pour « non authentifié » : noter le `code` obtenu.
 - Étape 2 : statut 2xx, la réponse normale de la route.
 
-- [ ] RM2 passé
+- [x] RM2 passé
