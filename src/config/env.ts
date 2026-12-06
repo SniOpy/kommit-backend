@@ -7,4 +7,6 @@ function requireEnv(name: string): string {
 export const env = {
   port: Number(process.env.PORT ?? 3000),
   databaseUrl: requireEnv('DATABASE_URL'),
+  betterAuthSecret: requireEnv('BETTER_AUTH_SECRET'),
+  betterAuthUrl: requireEnv('BETTER_AUTH_URL'),
 }
