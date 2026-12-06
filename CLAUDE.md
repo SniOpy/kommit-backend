@@ -12,6 +12,7 @@ kommit-backend/
 ├── docs/                 # documentation du workflow (tickets, stratégie de test)
 ├── testing/              # inventaires et scénarios de test des tickets
 ├── prisma/
+│   ├── migrations/       # migrations SQL générées par Prisma
 │   └── schema.prisma     # schéma de la base de données
 ├── src/
 │   ├── index.ts          # démarrage du serveur
