@@ -2,8 +2,8 @@ import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { allowedOrigins } from '@/config/cors.js'
 import { env } from '@/config/env.js'
-import type { SessionReader } from '@/middlewares/requireSession/requireSession.js'
 import { prisma } from '@/repositories/prismaClient.js'
+import type { SessionReader } from '@/services/auth/authSession.js'
 
 export const auth = betterAuth({
   secret: env.betterAuthSecret,

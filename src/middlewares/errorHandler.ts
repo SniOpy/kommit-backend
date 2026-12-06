@@ -1,10 +1,5 @@
 import type { ErrorRequestHandler } from 'express'
-import type { ApiError } from '@/types/apiContract.js'
-
-const INTERNAL_ERROR: ApiError = {
-  code: 'INTERNAL_ERROR',
-  message: 'Une erreur est survenue de notre côté. Réessaie dans un instant.',
-}
+import { INTERNAL_ERROR } from '@/services/errors/internalError.js'
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   console.error(error)

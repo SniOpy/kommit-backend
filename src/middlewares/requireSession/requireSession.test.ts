@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express'
 import { describe, expect, it, vi } from 'vitest'
-import { requireSession, type SessionReader } from '@/middlewares/requireSession/requireSession.js'
+import { requireSession } from '@/middlewares/requireSession/requireSession.js'
+import type { SessionReader } from '@/services/auth/authSession.js'
 
 const sessionCookie = 'better-auth.session_token=abc123'
 const connectedUser = { id: 'user-1', name: 'Marc', email: 'marc@x.com' }

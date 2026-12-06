@@ -1,14 +1,10 @@
+import { INTERNAL_ERROR } from '@/services/errors/internalError.js'
 import type { ApiError } from '@/types/apiContract.js'
 
 // `body` vaut null quand Better Auth répond sans corps, ce qu'il fait sur une panne de base.
 export type AuthFailure = {
   status: number
   body: unknown
-}
-
-const INTERNAL_ERROR: ApiError = {
-  code: 'INTERNAL_ERROR',
-  message: 'Une erreur est survenue de notre côté. Réessaie dans un instant.',
 }
 
 const VALIDATION_ERROR: ApiError = {
