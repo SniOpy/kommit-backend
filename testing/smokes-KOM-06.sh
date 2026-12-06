@@ -142,6 +142,16 @@ check "réponses identiques" '[ "$WRONG_PASSWORD" = "$UNKNOWN_EMAIL" ]'
 check "pas de cookie" '! grep -qi "^set-cookie:" <<<"$HEADERS"'
 report "RM13 identifiants incorrects (statut $STATUS)"
 
+call POST "$AUTH/sign-in/email" "{\"email\":\"  $(tr '[:lower:]' '[:upper:]' <<<"$EMAIL")  \",\"password\":\"$PASSWORD\"}"
+check "signin avec majuscules et espaces : 200" '[ "$STATUS" = 200 ]'
+report "Signin avec un email non normalisé"
+
+call POST "$AUTH/update-user" '{"name":""}' -b "$JAR"
+check "update-user : 404" '[ "$STATUS" = 404 ]'
+call GET "$AUTH/route-inconnue" ""
+check "route inconnue : 404" '[ "$STATUS" = 404 ]'
+report "Routes Better Auth non exposées"
+
 start_server $BROKEN_PORT "postgresql://user:pass@localhost:5999/kommit"
 call POST "$BROKEN_AUTH/sign-in/email" '{"email":"panne-kom06@kommit.test","password":"motdepasse123"}'
 check "500" '[ "$STATUS" = 500 ]'

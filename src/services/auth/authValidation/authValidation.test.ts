@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateSignUpBody } from '@/services/auth/authValidation/authValidation.js'
+import { validateSignInBody, validateSignUpBody } from '@/services/auth/authValidation/authValidation.js'
 
 const validSignUpBody = {
   name: 'Marc',
@@ -148,5 +148,36 @@ describe('validateSignUpBody', () => {
 
       expect(validation).toMatchObject({ success: false, error: { code: 'VALIDATION_ERROR' } })
     })
+  })
+})
+
+describe('validateSignInBody', () => {
+  const validSignInBody = { email: 'marc@x.com', password: 'motdepasse123' }
+
+  it('normalise ` MARC@x.com ` en `marc@x.com`, comme au signup', () => {
+    const bodyWithPaddedUppercaseEmail = { ...validSignInBody, email: ' MARC@x.com ' }
+
+    const validation = validateSignInBody(bodyWithPaddedUppercaseEmail)
+
+    expect(validation).toEqual({ success: true, data: validSignInBody })
+  })
+
+  it('laisse passer les champs en plus, comme rememberMe', () => {
+    const bodyWithRememberMe = { ...validSignInBody, rememberMe: false }
+
+    const validation = validateSignInBody(bodyWithRememberMe)
+
+    expect(validation).toEqual({ success: true, data: bodyWithRememberMe })
+  })
+
+  it.each([
+    ['sans mot de passe', { email: 'marc@x.com' }],
+    ['avec un mot de passe vide', { ...validSignInBody, password: '' }],
+    ['avec un email mal formé', { ...validSignInBody, email: 'pas-un-email' }],
+    ['qui vaut null', null],
+  ])('refuse un corps %s avec VALIDATION_ERROR', (_label, invalidBody) => {
+    const validation = validateSignInBody(invalidBody)
+
+    expect(validation).toMatchObject({ success: false, error: { code: 'VALIDATION_ERROR' } })
   })
 })
