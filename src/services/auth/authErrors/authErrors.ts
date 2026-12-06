@@ -1,6 +1,6 @@
 import type { ApiError } from '@/types/apiContract.js'
 
-// Réponse en échec écrite par Better Auth : statut HTTP + corps JSON parsé (null si corps vide).
+// `body` vaut null quand Better Auth répond sans corps, ce qu'il fait sur une panne de base.
 export type AuthFailure = {
   status: number
   body: unknown

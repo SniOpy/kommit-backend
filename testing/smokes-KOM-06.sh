@@ -71,7 +71,6 @@ report() { # nom du smoke
 
 start_server $PORT "$DATABASE_URL"
 
-# RM8 : signup valide, connecté automatiquement
 call POST "$AUTH/sign-up/email" "{\"name\":\"Marc\",\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}" -c "$JAR"
 check "signup 200" '[ "$STATUS" = 200 ]'
 check "cookie de session posé" 'grep -qi "^set-cookie: better-auth.session_token=.*HttpOnly" <<<"$HEADERS"'
@@ -81,7 +80,6 @@ call GET "$AUTH/get-session" "" -b "$JAR"
 check "get-session renvoie Marc / $EMAIL" '[ "$(json "d.user.name + \" \" + d.user.email" <<<"$BODY")" = "Marc $EMAIL" ]'
 report "RM8 signup valide"
 
-# RM12 : signin valide
 rm -f "$JAR"
 call POST "$AUTH/sign-in/email" "{\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}" -c "$JAR"
 check "signin 200" '[ "$STATUS" = 200 ]'
@@ -91,7 +89,7 @@ call GET "$AUTH/get-session" "" -b "$JAR"
 check "get-session renvoie $EMAIL" '[ "$(json d.user.email <<<"$BODY")" = "$EMAIL" ]'
 report "RM12 signin valide"
 
-# RM2 : route protégée (joué ici, tant que le cookie du signin est valide)
+# RM2 se joue avant RM5 : il a besoin du cookie du signin encore valide.
 call GET "$API/me" ""
 check "sans cookie : 401" '[ "$STATUS" = 401 ]'
 check "sans cookie : code UNAUTHORIZED" '[ "$(json d.code <<<"$BODY")" = UNAUTHORIZED ]'
@@ -100,7 +98,6 @@ check "avec cookie : 200" '[ "$STATUS" = 200 ]'
 check "avec cookie : email de l utilisateur" '[ "$(json d.email <<<"$BODY")" = "$EMAIL" ]'
 report "RM2 route protégée /me"
 
-# RM5 : signout, l'ancien cookie ne vaut plus rien
 cp "$JAR" "$TMP/old-cookies.txt"
 call POST "$AUTH/sign-out" '{}' -b "$JAR" -c "$JAR"
 check "signout 200" '[ "$STATUS" = 200 ]'
@@ -109,7 +106,6 @@ call GET "$AUTH/get-session" "" -b "$TMP/old-cookies.txt"
 check "get-session avec l ancien cookie : null" '[ "$BODY" = null ]'
 report "RM5 signout"
 
-# RM10 : email mal formé refusé avant Better Auth
 call POST "$AUTH/sign-up/email" '{"name":"Marc","email":"pas-un-email","password":"motdepasse123"}'
 check "400" '[ "$STATUS" = 400 ]'
 check "code VALIDATION_ERROR" '[ "$(json d.code <<<"$BODY")" = VALIDATION_ERROR ]'
@@ -117,7 +113,6 @@ check "pas de cookie" '! grep -qi "^set-cookie:" <<<"$HEADERS"'
 check "aucun compte en base" '[ "$(count_users pas-un-email)" = 0 ]'
 report "RM10 email mal formé"
 
-# RM9 : email déjà utilisé
 call POST "$AUTH/sign-up/email" "{\"name\":\"Autre\",\"email\":\"$EMAIL\",\"password\":\"autremotdepasse\"}"
 check "statut 4xx" '[[ "$STATUS" =~ ^4 ]]'
 check "EMAIL_ALREADY_EXISTS + message" '[ "$(json "d.code + \"|\" + d.message" <<<"$BODY")" = "EMAIL_ALREADY_EXISTS|Un compte avec cet email existe déjà" ]'
@@ -125,7 +120,6 @@ check "pas de cookie" '! grep -qi "^set-cookie:" <<<"$HEADERS"'
 check "1 seul compte en base" '[ "$(count_users "$EMAIL")" = 1 ]'
 report "RM9 email déjà utilisé (statut $STATUS)"
 
-# RM21 : unicité insensible à la casse et aux espaces
 RAW_EMAIL=" SMOKE-$(date +%s)-21@Kommit.TEST "
 NORM_EMAIL=$(echo "$RAW_EMAIL" | tr '[:upper:]' '[:lower:]' | xargs)
 rm -f "$JAR"
@@ -138,7 +132,6 @@ check "signup forme normalisée refusé en EMAIL_ALREADY_EXISTS" '[ "$(json d.co
 check "1 seul compte en base" '[ "$(count_users "$NORM_EMAIL")" = 1 ]'
 report "RM21 normalisation de l'email"
 
-# RM13 : identifiants incorrects, même réponse dans les 2 cas
 call POST "$AUTH/sign-in/email" "{\"email\":\"$EMAIL\",\"password\":\"mauvaismotdepasse\"}"
 WRONG_PASSWORD="$STATUS $BODY"
 call POST "$AUTH/sign-in/email" '{"email":"inconnu-kom06@kommit.test","password":"motdepasse123"}'
@@ -149,7 +142,6 @@ check "réponses identiques" '[ "$WRONG_PASSWORD" = "$UNKNOWN_EMAIL" ]'
 check "pas de cookie" '! grep -qi "^set-cookie:" <<<"$HEADERS"'
 report "RM13 identifiants incorrects (statut $STATUS)"
 
-# RM18, RM19 : base injoignable
 start_server $BROKEN_PORT "postgresql://user:pass@localhost:5999/kommit"
 call POST "$BROKEN_AUTH/sign-in/email" '{"email":"panne-kom06@kommit.test","password":"motdepasse123"}'
 check "500" '[ "$STATUS" = 500 ]'

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Stop hook : lance ESLint avant que Claude rende la main.
-# En cas d'erreur, bloque l'arrêt et renvoie la sortie à Claude pour qu'il corrige.
 
 input=$(cat)
 

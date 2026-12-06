@@ -1,4 +1,3 @@
-// Port : ce dont le service a besoin pour interroger la base.
 export interface DbHealthRepository {
   ping(): Promise<void>
 }

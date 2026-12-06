@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express'
 import type { ApiError, SessionUser } from '@/types/apiContract.js'
 
-// Port : même forme que `auth.api.getSession({ headers })` de Better Auth, `null` sans session valide.
+// Même forme que `auth.api.getSession({ headers })`, pour brancher Better Auth sans adaptateur.
 export type SessionReader = (input: { headers: Headers }) => Promise<{ user: SessionUser } | null>
 
 const UNAUTHORIZED: ApiError = {
