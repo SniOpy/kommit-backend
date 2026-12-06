@@ -17,6 +17,7 @@ kommit-backend/
 │   ├── index.ts          # démarrage du serveur
 │   ├── app.ts            # assemblage de l'app Express
 │   ├── config/           # configuration (env, CORS, infos du package)
+│   ├── middlewares/      # middlewares Express (session, erreurs…)
 │   ├── routes/           # déclaration des routes
 │   ├── controllers/      # handlers : lire la requête, appeler un service, répondre
 │   ├── services/         # logique métier
@@ -25,5 +26,6 @@ kommit-backend/
 ├── .env.example          # variables d'environnement à recopier dans .env
 ├── package.json
 ├── prisma.config.ts      # config de la CLI Prisma
-└── tsconfig.json
+├── tsconfig.json
+└── vitest.config.ts      # config de Vitest (alias @/)
 ```
