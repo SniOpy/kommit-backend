@@ -25,7 +25,10 @@ const apiErrorByBetterAuthCode: Record<string, ApiError> = {
   },
   PASSWORD_TOO_SHORT: VALIDATION_ERROR,
   PASSWORD_TOO_LONG: VALIDATION_ERROR,
-  INVALID_EMAIL: VALIDATION_ERROR,
+  INVALID_EMAIL: {
+    code: 'INVALID_EMAIL',
+    message: "L'adresse email n'est pas valide.",
+  },
   VALIDATION_ERROR: VALIDATION_ERROR,
 }
 
