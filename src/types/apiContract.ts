@@ -14,6 +14,9 @@ export type AuthErrorCode =
    *  L'inscription révèle qu'un email est pris, la connexion ne révèle jamais rien :
    *  postures volontairement opposées, tranché le 2026-07-12. */
   | "INVALID_CREDENTIALS"
+  /** Signup ou signin, email refusé par la validation (vide, sans @, sans domaine…) →
+   *  400. Code dédié pour que le front l'affiche sous le champ email. */
+  | "INVALID_EMAIL"
   /** Route protégée appelée sans session valide → 401 (RM2). */
   | "UNAUTHORIZED"
 
@@ -48,7 +51,7 @@ export type ApiError = {
 }
 
 // DÉCISION : `ApiError` ne porte pas le champ en faute. Le front route par le CODE :
-// `EMAIL_ALREADY_EXISTS` s'affiche sous l'email, tout le reste en message global du
+// `EMAIL_ALREADY_EXISTS` et `INVALID_EMAIL` s'affichent sous l'email, tout le reste en message global du
 // formulaire. Un porteur de champ obligerait le back à connaître les formulaires du front.
 
 // ─────────────────────────────────────────────────────

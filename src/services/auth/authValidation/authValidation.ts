@@ -34,7 +34,9 @@ export type SignInValidation =
 function toValidationError(error: z.ZodError, invalidBodyMessage: string): ApiError {
   // Un champ absent ou du mauvais type donne le message générique ; une valeur refusée, le sien.
   const issue = error.issues.find((candidate) => candidate.code !== 'invalid_type')
-  return { code: 'VALIDATION_ERROR', message: issue?.message ?? invalidBodyMessage }
+  // Un email refusé a son propre code : le front le route sous le champ email.
+  const code = issue?.path[0] === 'email' ? 'INVALID_EMAIL' : 'VALIDATION_ERROR'
+  return { code, message: issue?.message ?? invalidBodyMessage }
 }
 
 export function validateSignUpBody(body: unknown): SignUpValidation {

@@ -15,12 +15,12 @@ describe('validateSignUpBody', () => {
         ['sans domaine', 'marc@'],
         ['sans partie locale', '@x.com'],
         ['vide', ''],
-      ])('refuse un email %s avec VALIDATION_ERROR', (_label, malformedEmail) => {
+      ])('refuse un email %s avec INVALID_EMAIL', (_label, malformedEmail) => {
         const bodyWithMalformedEmail = { ...validSignUpBody, email: malformedEmail }
 
         const validation = validateSignUpBody(bodyWithMalformedEmail)
 
-        expect(validation).toMatchObject({ success: false, error: { code: 'VALIDATION_ERROR' } })
+        expect(validation).toMatchObject({ success: false, error: { code: 'INVALID_EMAIL' } })
       })
 
       it("refuse un signup sans email avec VALIDATION_ERROR", () => {
@@ -173,11 +173,21 @@ describe('validateSignInBody', () => {
   it.each([
     ['sans mot de passe', { email: 'marc@x.com' }],
     ['avec un mot de passe vide', { ...validSignInBody, password: '' }],
-    ['avec un email mal formé', { ...validSignInBody, email: 'pas-un-email' }],
     ['qui vaut null', null],
   ])('refuse un corps %s avec VALIDATION_ERROR', (_label, invalidBody) => {
     const validation = validateSignInBody(invalidBody)
 
     expect(validation).toMatchObject({ success: false, error: { code: 'VALIDATION_ERROR' } })
+  })
+
+  it.each([
+    ['mal formé', 'pas-un-email'],
+    ['vide', ''],
+  ])('refuse un email %s avec INVALID_EMAIL', (_label, invalidEmail) => {
+    const bodyWithInvalidEmail = { ...validSignInBody, email: invalidEmail }
+
+    const validation = validateSignInBody(bodyWithInvalidEmail)
+
+    expect(validation).toMatchObject({ success: false, error: { code: 'INVALID_EMAIL' } })
   })
 })
