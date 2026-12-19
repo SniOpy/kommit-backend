@@ -15,6 +15,13 @@ export const auth = betterAuth({
     maxPasswordLength: Number.MAX_SAFE_INTEGER,
   },
   trustedOrigins: env.allowedOrigins,
+  advanced: {
+    // Frontend et backend sont sur 2 domaines : sans SameSite=None, le navigateur
+    // n'envoie pas le cookie de session. Seulement en https, localhost reste en Lax.
+    defaultCookieAttributes: env.betterAuthUrl.startsWith('https://')
+      ? { sameSite: 'none', secure: true }
+      : {},
+  },
 })
 
 export const readSession: SessionReader = (input) => auth.api.getSession(input)
