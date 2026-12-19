@@ -1,6 +1,5 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
-import { allowedOrigins } from '@/config/cors.js'
 import { env } from '@/config/env.js'
 import { prisma } from '@/repositories/prismaClient.js'
 import type { SessionReader } from '@/services/auth/authSession.js'
@@ -15,7 +14,7 @@ export const auth = betterAuth({
     // Le défaut de Better Auth est 128 : le ticket veut « sans maximum ».
     maxPasswordLength: Number.MAX_SAFE_INTEGER,
   },
-  trustedOrigins: allowedOrigins,
+  trustedOrigins: env.allowedOrigins,
 })
 
 export const readSession: SessionReader = (input) => auth.api.getSession(input)
