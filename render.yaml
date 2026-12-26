@@ -17,3 +17,6 @@ services:
         value: https://kommit-backend-soufiane-dev.onrender.com
       - key: ALLOWED_ORIGINS
         value: http://localhost:5173,https://kommit-frontend-soufiane-dev.vercel.app
+      # DEV uniquement : les e2e enchaînent les comptes depuis une seule IP.
+      - key: AUTH_RATE_LIMIT_ENABLED
+        value: "false"
