@@ -15,6 +15,8 @@ export const auth = betterAuth({
     maxPasswordLength: Number.MAX_SAFE_INTEGER,
   },
   trustedOrigins: env.allowedOrigins,
+  // Sans `rateLimit`, Better Auth limite sign-in et sign-up à 3 requêtes / 10 s en production.
+  ...(env.isAuthRateLimitDisabled ? { rateLimit: { enabled: false } } : {}),
   advanced: {
     // Frontend et backend sont sur 2 domaines : sans SameSite=None, le navigateur
     // n'envoie pas le cookie de session. Seulement en https, localhost reste en Lax.

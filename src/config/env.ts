@@ -17,4 +17,6 @@ export const env = {
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
+  // Seul "false" la coupe : une faute de frappe ne doit pas ouvrir la PROD.
+  isAuthRateLimitDisabled: process.env.AUTH_RATE_LIMIT_ENABLED === 'false',
 }
