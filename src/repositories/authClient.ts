@@ -11,8 +11,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
-    // Le défaut de Better Auth est 128 : le ticket veut « sans maximum ».
-    maxPasswordLength: Number.MAX_SAFE_INTEGER,
+    maxPasswordLength: 128,
   },
   trustedOrigins: env.allowedOrigins,
   // Sans `rateLimit`, Better Auth limite sign-in et sign-up à 3 requêtes / 10 s en production.

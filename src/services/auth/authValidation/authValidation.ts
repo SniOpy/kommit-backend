@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { ApiError } from '@/types/apiContract.js'
 
 export const MIN_PASSWORD_LENGTH = 8
+export const MAX_PASSWORD_LENGTH = 128
 
 const emailField = z.string().trim().toLowerCase().pipe(z.email("L'adresse email n'est pas valide."))
 
@@ -10,7 +11,8 @@ const signUpSchema = z.object({
   email: emailField,
   password: z
     .string()
-    .min(MIN_PASSWORD_LENGTH, `Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères.`),
+    .min(MIN_PASSWORD_LENGTH, `Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères.`)
+    .max(MAX_PASSWORD_LENGTH, `Le mot de passe ne doit pas dépasser ${MAX_PASSWORD_LENGTH} caractères.`),
 })
 
 export type SignUpBody = z.infer<typeof signUpSchema>

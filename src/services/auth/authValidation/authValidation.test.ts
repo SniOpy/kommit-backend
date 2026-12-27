@@ -65,13 +65,21 @@ describe('validateSignUpBody', () => {
         expect(validation).toEqual({ success: true, data: bodyWithEightCharPassword })
       })
 
-      it("accepte un mot de passe très long : pas de maximum", () => {
-        const veryLongPassword = 'a'.repeat(1000)
-        const bodyWithVeryLongPassword = { ...validSignUpBody, password: veryLongPassword }
+      it('accepte un mot de passe de exactement 128 caractères', () => {
+        const longestPassword = 'a'.repeat(128)
+        const bodyWithLongestPassword = { ...validSignUpBody, password: longestPassword }
 
-        const validation = validateSignUpBody(bodyWithVeryLongPassword)
+        const validation = validateSignUpBody(bodyWithLongestPassword)
 
-        expect(validation).toEqual({ success: true, data: bodyWithVeryLongPassword })
+        expect(validation).toEqual({ success: true, data: bodyWithLongestPassword })
+      })
+
+      it('refuse un mot de passe de 129 caractères avec VALIDATION_ERROR', () => {
+        const bodyWithTooLongPassword = { ...validSignUpBody, password: 'a'.repeat(129) }
+
+        const validation = validateSignUpBody(bodyWithTooLongPassword)
+
+        expect(validation).toMatchObject({ success: false, error: { code: 'VALIDATION_ERROR' } })
       })
     })
 
