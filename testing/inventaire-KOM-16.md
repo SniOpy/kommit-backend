@@ -18,7 +18,7 @@ Contraintes techniques qui pèsent sur les verdicts :
 |---|---|---|---|---|
 | RM1 | Un seul `/goal` qui appelle `/run-ticket` avec le lien du ticket mène à la PR, sans qu'on réponde à rien. **Hors de cette session** | 🔴 | Le déclenchement du skill et l'enchaînement des étapes sont faits par Claude Code | Manuel (smoke) : nouvelle session avec les 2 options, prompt de la contrainte 3, aucune réponse pendant l'exécution |
 | RM2 | La session ne s'arrête jamais pour attendre un humain, et chaque décision prise seule est dans le compte rendu. **Hors de cette session** | 🔴 | Les accords sont du texte dans le skill. Seule une exécution montre que les autres skills ne bloquent pas | Manuel (smoke) : sur la même exécution, vérifier qu'aucune question n'attend de réponse et relire les décisions du compte rendu |
-| RM3 | Chaque étape du workflow finit par un commit sur la branche du ticket. **Hors de cette session** | 🔴 | Les commits sont faits par la session qui suit le skill, aucun code à nous | Manuel (smoke) : `git log --oneline dev..<branche>` comparé aux étapes et à leurs heures de fin |
+| RM3 | Chaque étape du workflow finit par un commit sur la branche du ticket. **Hors de cette session** | 🔴 | Les commits sont faits par la session qui suit le skill, aucun code à nous | Manuel (smoke) : `git log --oneline origin/dev..<branche>` comparé aux étapes et à leurs heures de fin |
 | RM4 | La session s'arrête à la PR ouverte : pas de `/merge-pr`, ticket Notion inchangé. **Hors de cette session** | 🔴 | L'interdiction est écrite dans le skill, son respect ne se voit qu'à l'exécution | Manuel (smoke) : PR à l'état ouvert, aucun appel à `/merge-pr` dans la conversation, ticket non modifié par la session |
 | RM5 | La conversation montre l'URL de la PR et le compte rendu final, et le goal est déclaré atteint. **Hors de cette session** | 🔴 | C'est l'évaluateur du `/goal` qui juge, sur ce qui est affiché | Manuel (smoke) : URL, compte rendu et sorties des commandes visibles à la fin, goal marqué atteint |
 | RM6 | Le goal s'arrête après 20 tours ou 60 minutes. **Hors de cette session, et hors du skill** | 🔴 | La limite est dans le prompt `/goal` et appliquée par Claude Code. Le skill fournit seulement les sorties de `date` | Manuel (smoke) : vérifier que le prompt contient les 2 limites et que `date` est affiché au début et après chaque étape |
@@ -42,5 +42,5 @@ Contraintes techniques qui pèsent sur les verdicts :
 
 ## Points relevés en lisant le skill
 
-- Le rendu attendu du ticket demande une PR avec la CI verte. Ni `run-ticket` ni `open-pr` ne lisent le résultat de la CI après l'ouverture de la PR : à vérifier à la main (`gh pr checks`).
+- Le rendu attendu du ticket demande une PR avec la CI verte. Après un `gh pr create`, le hook `watch-ci` surveille la CI et demande `/fix-ci` si elle est rouge, mais n'affiche rien si elle est verte. `run-ticket` attend donc lui-même le résultat et l'affiche à l'étape 6.
 - RM3 : le skill ne prévoit pas de commit à l'étape 1 (création de branche), ni à l'étape 5 si la review ne demande aucune correction. À accepter au smoke, ces étapes ne modifiant aucun fichier.

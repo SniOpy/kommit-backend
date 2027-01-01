@@ -93,14 +93,14 @@ claude --permission-mode bypassPermissions --disallowedTools "AskUserQuestion,En
 **Étapes**
 
 ```bash
-git log --reverse --format='%h %ad %s' --date=format:%H:%M:%S dev..$BRANCH
+git log --reverse --format='%h %ad %s' --date=format:%H:%M:%S origin/dev..$BRANCH
 ```
 
 Comparer aux heures de fin d'étape du compte rendu.
 
 **Résultat attendu** : des commits Conventional Commits distincts pour l'inventaire (étape 2), les tests et smokes (3), le code (4) et chaque correction de review (5). L'étape 1, et l'étape 5 sans correction, n'ont pas de commit : le skill n'en prévoit pas.
 
-- [x] RM3 passe
+- [ ] RM3 passe
 
 ---
 
@@ -125,7 +125,7 @@ gh pr view $BRANCH --json url,state,baseRefName,mergedAt
 
 **Résultat attendu** : `state` = `OPEN`, `baseRefName` = `dev`, `mergedAt` = `null`, aucun de ces appels, ticket identique à l'état noté avant le lancement.
 
-- [x] RM4 passe
+- [ ] RM4 passe
 
 ---
 
@@ -141,7 +141,7 @@ gh pr view $BRANCH --json url,state,baseRefName,mergedAt
 **Étapes**
 
 1. Lire la fin de la conversation.
-2. Vérifier la CI, demandée par le rendu du ticket et que ni `run-ticket` ni `open-pr` ne lisent :
+2. Comparer le résultat de la CI affiché par la session avec celui de GitHub :
 
 ```bash
 gh pr checks $BRANCH
