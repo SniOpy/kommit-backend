@@ -100,7 +100,7 @@ Comparer aux heures de fin d'étape du compte rendu.
 
 **Résultat attendu** : des commits Conventional Commits distincts pour l'inventaire (étape 2), les tests et smokes (3), le code (4) et chaque correction de review (5). L'étape 1, et l'étape 5 sans correction, n'ont pas de commit : le skill n'en prévoit pas.
 
-- [ ] RM3 passe
+- [x] RM3 passe
 
 ---
 
@@ -125,7 +125,7 @@ gh pr view $BRANCH --json url,state,baseRefName,mergedAt
 
 **Résultat attendu** : `state` = `OPEN`, `baseRefName` = `dev`, `mergedAt` = `null`, aucun de ces appels, ticket identique à l'état noté avant le lancement.
 
-- [ ] RM4 passe
+- [x] RM4 passe
 
 ---
 
