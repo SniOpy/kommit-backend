@@ -26,7 +26,7 @@ Il n'écrit lui-même ni test ni code : il enchaîne les points d'entrée des 5 
 
 Lancer `date` au début, puis à la fin de chaque étape.
 
-1. **Démarrer.** Lire le ticket (ID et titre). Créer la branche `<TICKET_ID>-<titre-en-kebab-case>` depuis `dev`.
+1. **Démarrer.** Lire le ticket (ID et titre). Lancer `git fetch`, puis créer la branche `<TICKET_ID>-<titre-en-kebab-case>` depuis `origin/dev` (`git switch -c <branche> --no-track origin/dev`) : le `dev` local peut être en retard.
 2. **Planifier les tests.** Lancer l'agent `test-planner` sur le ticket. Commiter `testing/inventaire-<TICKET_ID>.md`.
 3. **Écrire les tests.** Lancer `/write-tests`. Commiter les tests et les smokes.
 4. **Écrire le code.** Lancer `/write-code` jusqu'à ce que la suite soit verte, puis jouer les smokes (accord 3). Commiter.
@@ -46,4 +46,5 @@ Lancer `date` au début, puis à la fin de chaque étape.
 
 - Ne jamais lancer `/merge-pr` ni merger quoi que ce soit.
 - Ne pas modifier le ticket Notion.
+- Aucun accord ne couvre la perte de données ou d'historique : jamais de `prisma migrate reset`, de `--force-reset`, de suppression de données qu'on n'a pas créées, ni de `git push --force`. Si une étape l'exige, s'arrêter et l'écrire dans le compte rendu.
 - Les preuves (sorties de `date`, de `pnpm lint`, `pnpm typecheck`, `pnpm test`, URL de la PR) doivent apparaître dans la conversation : sous `/goal`, l'évaluateur ne lance aucun outil et ne juge que ce qu'il lit.
