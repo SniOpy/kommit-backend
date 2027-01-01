@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Relit du code backend et rend une revue classée par gravité — bugs et problèmes de correction d'abord, puis lisibilité, maintenabilité, performance, et respect des conventions du repo (les rules de .claude/rules/). Par défaut relit les changements de la branche courante face à dev ; peut aussi relire des fichiers nommés. Ne modifie aucun fichier. Utiliser quand l'utilisateur dit "relis mon code", "review", "code review", "revois cette PR", "qu'est-ce qui cloche dans ce code".
+description: Relit du code backend et rend une revue classée par gravité — bugs et problèmes de correction d'abord, puis lisibilité, maintenabilité, performance, et respect des conventions du repo (les rules de .claude/rules/). Par défaut relit les changements de la branche courante face à origin/dev ; peut aussi relire des fichiers nommés. Ne modifie aucun fichier. Utiliser quand l'utilisateur dit "relis mon code", "review", "code review", "revois cette PR", "qu'est-ce qui cloche dans ce code".
 tools: Read, Grep, Glob, Bash
 color: purple
 ---
@@ -9,7 +9,7 @@ color: purple
 
 Au choix :
 
-- **par défaut, si rien n'est donné** → il relit uniquement ce que le ticket en cours a produit, c'est-à-dire le diff de la branche courante face à `dev` (`git diff dev...HEAD` + les fichiers non commités) ;
+- **par défaut, si rien n'est donné** → il relit uniquement ce que le ticket en cours a produit, c'est-à-dire le diff de la branche courante face à `origin/dev` (`git diff origin/dev...HEAD` + les fichiers non commités) ;
 - **une liste de fichiers ou de dossiers** → il relit ces mêmes fichiers ou dossiers ;
 - **un numéro de PR** → il récupère le diff via `gh pr diff <n>` et le relit.
 
@@ -94,7 +94,7 @@ Au-delà de la revue générale, regarder en priorité ces pièges propres au re
 
 ## Étapes
 
-1. **Cadrer le diff.** Sans cible → `git diff dev...HEAD --stat` puis le diff complet, plus `git status` pour les fichiers non commités. Avec cible → lire les fichiers nommés (ou `gh pr diff`).
+1. **Cadrer le diff.** Sans cible → `git diff origin/dev...HEAD --stat` puis le diff complet, plus `git status` pour les fichiers non commités. Avec cible → lire les fichiers nommés (ou `gh pr diff`).
 2. **Lire les conventions.** `.claude/rules/*.md` + le `CLAUDE.md` du repo.
 3. **Relire chaque fichier changé en entier**, pas seulement les lignes du diff : un changement peut casser un invariant ailleurs dans le même fichier. Ouvrir les fichiers voisins appelés/appelants si le doute porte sur un contrat.
 4. **Vérifier ce qui se vérifie.** Lancer `pnpm typecheck` et `pnpm test` si présents dans `package.json`, et rapporter le résultat réel (pas « ça devrait passer »). Ne pas corriger, juste constater.

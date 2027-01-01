@@ -5,7 +5,7 @@ description: Fait relire le travail du ticket par l'agent code-reviewer, et rest
 
 ## Entrée
 
-- Le **périmètre à relire**, optionnel. Sans précision, le diff de la branche courante face à `dev`.
+- Le **périmètre à relire**, optionnel. Sans précision, le diff de la branche courante face à `origin/dev`.
 - Le **ticket en cours**, s'il est connu de la conversation, pour que l'agent sache ce que le code était censé faire.
 
 ## Sortie
@@ -20,7 +20,7 @@ Ce skill **ne relit rien lui-même** et **ne corrige rien**. Il prépare le cont
 ## Étapes
 
 1. **Rassembler le contexte** que l'agent n'a aucun moyen de deviner, et le mettre dans son prompt :
-   - le périmètre (par défaut le diff face à `dev`, sinon les fichiers ou le numéro de PR donnés) ;
+   - le périmètre (par défaut le diff face à `origin/dev`, après un `git fetch`, car le `dev` local peut être en retard ; sinon les fichiers ou le numéro de PR donnés) ;
    - ce que le ticket demandait, et le lien Notion s'il est connu ;
    - les **fichiers les plus risqués** de la livraison, nommés, avec ce qu'ils font ;
    - l'**état des vérifications** déjà passées (tests, typecheck, lint, smokes exécutés ou non) ;

@@ -5,6 +5,8 @@ Le déroulé complet d'un ticket (ex. BE01), tel qu'il est outillé dans ce repo
 qui orchestre les deux writers test-first, un skill d'écriture du code jusqu'au vert, un
 skill qui lance le subagent de review, puis 2 skills pour ouvrir la PR vers `dev` et la merger.
 
+Le skill `/run-ticket` enchaîne les étapes 1 à 4, puis `/open-pr`, sans intervention humaine, et s'arrête à la PR ouverte. Ses accords donnés d'avance et leurs limites sont dans `.claude/skills/run-ticket/SKILL.md`. Le merge reste une décision humaine.
+
 ## Vue d'ensemble
 
 ```mermaid
