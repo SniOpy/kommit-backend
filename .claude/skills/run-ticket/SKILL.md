@@ -44,7 +44,7 @@ Cas typique : la session précédente a été coupée à 60 minutes.
 1. Se placer sur la branche existante (`git switch <branche>`), puis `git pull --ff-only` si elle est poussée. Si les 2 versions ont divergé, s'arrêter et l'écrire dans le compte rendu.
 2. Lire `git log origin/dev..HEAD` et les fichiers `testing/*-<TICKET_ID>.md`, puis reprendre à la 1re étape dont le commit manque. Ne pas refaire les étapes déjà commitées.
 3. Toujours refaire la review (étape 5) et le verrou de `/open-pr`.
-4. Si une PR est déjà ouverte, pousser dessus et mettre à jour sa description au lieu d'en créer une 2e.
+4. Si une PR est déjà ouverte, pousser dessus et mettre à jour sa description au lieu d'en créer une 2e : `gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -F body=@<fichier>`. Sur ce repo, `gh pr edit` échoue sans modifier la description.
 5. Noter la reprise dans le compte rendu, avec les étapes faites avant cette session.
 
 ## Accords donnés d'avance
